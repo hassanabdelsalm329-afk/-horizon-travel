@@ -1,0 +1,164 @@
+digraph ERD {
+  graph [rankdir=LR, splines=ortho, nodesep=0.45, ranksep=1.15, fontname="Helvetica", bgcolor="white", pad=0.35];
+  node [shape=plaintext, fontname="Helvetica", fontsize=11];
+  edge [color="#7a8b94", arrowsize=0.7, penwidth=1.2];
+
+  users [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#0d2230" COLOR="#0d2230">
+      <TR><TD BGCOLOR="#0d2230"><FONT COLOR="white" POINT-SIZE="13"><B>users</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f6f1e7"><B>id</B>  serial  PK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">full_name  text</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">email  text  UNIQUE</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">phone  text</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">password_hash  text</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">role  customer | admin</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">locale  ar | en</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">is_active  boolean</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">created_at  timestamptz</TD></TR>
+    </TABLE>>];
+
+  sessions [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#123243" COLOR="#123243">
+      <TR><TD BGCOLOR="#123243"><FONT COLOR="white" POINT-SIZE="13"><B>sessions</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f6f1e7"><B>token</B>  text  PK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">user_id  integer  FK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">created_at  timestamptz</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">expires_at  timestamptz</TD></TR>
+    </TABLE>>];
+
+  hotels [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#0d2230" COLOR="#0d2230">
+      <TR><TD BGCOLOR="#0d2230"><FONT COLOR="white" POINT-SIZE="13"><B>hotels</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f6f1e7"><B>id</B>  serial  PK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">slug  text  UNIQUE</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">name_ar / name_en</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">city_ar / city_en</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">address_ar / address_en</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">stars  smallint</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">description_ar / _en</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">image_url  text</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">amenities  json</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">rating  numeric(2,1)</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">free_cancellation_days</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">cancellation_fee_percent</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">is_active  boolean</TD></TR>
+    </TABLE>>];
+
+  room_types [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#147d78" COLOR="#147d78">
+      <TR><TD BGCOLOR="#147d78"><FONT COLOR="white" POINT-SIZE="13"><B>room_types</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f6f1e7"><B>id</B>  serial  PK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">hotel_id  integer  FK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">name_ar / name_en</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">description_ar / _en</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">capacity  integer</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">beds  text</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">price_per_night  numeric</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">total_rooms  integer</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">image_url  text</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">is_active  boolean</TD></TR>
+    </TABLE>>];
+
+  tours [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#0d2230" COLOR="#0d2230">
+      <TR><TD BGCOLOR="#0d2230"><FONT COLOR="white" POINT-SIZE="13"><B>tours</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f6f1e7"><B>id</B>  serial  PK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">slug  text  UNIQUE</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">name_ar / name_en</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">destination_ar / _en</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">departure_city_ar / _en</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">description_ar / _en</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">duration_days  integer</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">price_per_person  numeric</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">image_url  text</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">includes  json</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">free_cancellation_days</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">cancellation_fee_percent</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">is_active  boolean</TD></TR>
+    </TABLE>>];
+
+  tour_schedules [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#147d78" COLOR="#147d78">
+      <TR><TD BGCOLOR="#147d78"><FONT COLOR="white" POINT-SIZE="13"><B>tour_schedules</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f6f1e7"><B>id</B>  serial  PK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">tour_id  integer  FK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">start_date  date</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">end_date  date</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">capacity  integer</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">price_override  numeric</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">is_active  boolean</TD></TR>
+    </TABLE>>];
+
+  hotel_bookings [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#c79a3d" COLOR="#c79a3d">
+      <TR><TD BGCOLOR="#c79a3d"><FONT COLOR="#14232e" POINT-SIZE="13"><B>hotel_bookings</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f6f1e7"><B>id</B>  serial  PK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">reference  text  UNIQUE</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">user_id  integer  FK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">hotel_id  integer  FK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">room_type_id  integer  FK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">check_in / check_out  date</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">nights / rooms / guests</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">total_amount  numeric</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">status  pending|confirmed|cancelled|completed</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">payment_status  unpaid|deposit|paid|refunded</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">payment_method  text</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">guest_name / guest_phone</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">free_cancellation_days</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">cancellation_fee_percent</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">cancellation_fee  numeric</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">cancelled_at  timestamptz</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">created_at  timestamptz</TD></TR>
+    </TABLE>>];
+
+  tour_bookings [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#c79a3d" COLOR="#c79a3d">
+      <TR><TD BGCOLOR="#c79a3d"><FONT COLOR="#14232e" POINT-SIZE="13"><B>tour_bookings</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f6f1e7"><B>id</B>  serial  PK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">reference  text  UNIQUE</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">user_id  integer  FK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">tour_id  integer  FK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">schedule_id  integer  FK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">travellers  integer</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">total_amount  numeric</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">status  pending|confirmed|cancelled|completed</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">payment_status  unpaid|deposit|paid|refunded</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">payment_method  text</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">contact_name / contact_phone</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">free_cancellation_days</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">cancellation_fee_percent</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">cancellation_fee  numeric</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">cancelled_at  timestamptz</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">created_at  timestamptz</TD></TR>
+    </TABLE>>];
+
+  payments [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#b23b3b" COLOR="#b23b3b">
+      <TR><TD BGCOLOR="#b23b3b"><FONT COLOR="white" POINT-SIZE="13"><B>payments</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#f6f1e7"><B>id</B>  serial  PK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">booking_type  hotel | tour</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">hotel_booking_id  integer  FK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">tour_booking_id  integer  FK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">amount  numeric</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">method  card|cash|bank_transfer|online</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">status  pending|completed|refunded|failed</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">transaction_ref  text</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">note  text</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">paid_at  timestamptz</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">created_by  integer  FK</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">created_at  timestamptz</TD></TR>
+    </TABLE>>];
+
+  users -> sessions [label=" 1 : N", fontsize=10, fontcolor="#4a5a63"];
+  users -> hotel_bookings [label=" 1 : N", fontsize=10, fontcolor="#4a5a63"];
+  users -> tour_bookings [label=" 1 : N", fontsize=10, fontcolor="#4a5a63"];
+  hotels -> room_types [label=" 1 : N", fontsize=10, fontcolor="#4a5a63"];
+  hotels -> hotel_bookings [label=" 1 : N", fontsize=10, fontcolor="#4a5a63"];
+  room_types -> hotel_bookings [label=" 1 : N", fontsize=10, fontcolor="#4a5a63"];
+  tours -> tour_schedules [label=" 1 : N", fontsize=10, fontcolor="#4a5a63"];
+  tours -> tour_bookings [label=" 1 : N", fontsize=10, fontcolor="#4a5a63"];
+  tour_schedules -> tour_bookings [label=" 1 : N", fontsize=10, fontcolor="#4a5a63"];
+  hotel_bookings -> payments [label=" 1 : N", fontsize=10, fontcolor="#4a5a63"];
+  tour_bookings -> payments [label=" 1 : N", fontsize=10, fontcolor="#4a5a63"];
+  users -> payments [label=" created_by", fontsize=10, style=dashed, fontcolor="#4a5a63"];
+}

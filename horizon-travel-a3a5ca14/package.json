@@ -1,0 +1,21 @@
+{
+  "name": "horizon-travel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "نظام إدارة الفنادق والرحلات السياحية - Full-stack hotel & tourism management system (Arabic / English)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node src/seed.js",
+    "seed:reset": "node src/seed.js --force"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "express": "^4.22.3",
+    "pg": "^8.23.1"
+  }
+}
