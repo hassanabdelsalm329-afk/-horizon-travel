@@ -1061,6 +1061,34 @@ router.patch('/admin/bookings/:type/:id', requireAdmin, asyncHandler(async (req,
   res.json({ booking: type === 'hotel' ? mapHotelBooking(fresh) : mapTourBooking(fresh) });
 }));
 
+router.get('/admin/maintenance', requireAdmin, asyncHandler(async (req, res) => {
+  let fixes = [];
+  let state = null;
+  try {
+    const m = await import('./maintenance.js');
+    state = m.fixState;
+    fixes = await q('SELECT name, applied_at, note FROM data_fixes ORDER BY applied_at DESC');
+  } catch (err) {
+    fixes = [{ name: 'data_fixes not available', note: String(err.message) }];
+  }
+  res.json({ fixes, state });
+}));
+
+router.post('/admin/maintenance/run', requireAdmin, asyncHandler(async (req, res) => {
+  try {
+    const { runDataFixes } = await import('./maintenance.js');
+    const result = await runDataFixes();
+    res.json({ ok: true, result });
+  } catch (err) {
+    res.status(500).json({
+      ok: false,
+      error: String((err && err.message) || err),
+      detail: err && err.detail ? String(err.detail) : null,
+      code: err && err.code ? String(err.code) : null,
+    });
+  }
+}));
+
 router.get('/admin/payments', requireAdmin, asyncHandler(async (req, res) => {
   const rows = await q(
     `SELECT p.*, p.amount::float8 AS amount,
