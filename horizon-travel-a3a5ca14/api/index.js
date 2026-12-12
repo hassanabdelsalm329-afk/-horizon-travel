@@ -5,7 +5,6 @@
  */
 import { ensureSchema } from '../src/db.js';
 import { seedIfEmpty } from '../src/seed.js';
-import { runDataFixes } from '../src/maintenance.js';
 import { createApp } from '../src/app.js';
 
 const app = createApp();
@@ -16,8 +15,6 @@ function boot() {
     ready = (async () => {
       await ensureSchema();
       if (process.env.SEED !== 'off') await seedIfEmpty();
-      const fix = await runDataFixes();
-      if (fix.applied) console.log('[db] one-time data fix applied', JSON.stringify(fix));
     })().catch((err) => {
       console.error('[boot] failed', err);
       ready = null;
