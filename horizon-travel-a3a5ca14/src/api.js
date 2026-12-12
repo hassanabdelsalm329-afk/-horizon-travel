@@ -2,6 +2,7 @@
 import express from 'express';
 import crypto from 'node:crypto';
 import { q, one, scalar, withTx, dbKind } from './db.js';
+import { runDataFixes, fixState } from './maintenance.js';
 import {
   hashPassword, verifyPassword, createSession, destroySession, setSessionCookie,
   clearSessionCookie, loadUser, requireAuth, requireAdmin, publicUser, loginThrottle,
@@ -1059,6 +1060,30 @@ router.patch('/admin/bookings/:type/:id', requireAdmin, asyncHandler(async (req,
 
   const fresh = type === 'hotel' ? await loadHotelBooking(id) : await loadTourBooking(id);
   res.json({ booking: type === 'hotel' ? mapHotelBooking(fresh) : mapTourBooking(fresh) });
+}));
+
+router.get('/admin/maintenance', requireAdmin, asyncHandler(async (req, res) => {
+  let fixes = [];
+  try {
+    fixes = await q('SELECT name, applied_at, note FROM data_fixes ORDER BY applied_at DESC');
+  } catch (err) {
+    fixes = [{ name: 'data_fixes table not available', note: String(err.message) }];
+  }
+  res.json({ fixes, state: fixState });
+}));
+
+router.post('/admin/maintenance/run', requireAdmin, asyncHandler(async (req, res) => {
+  try {
+    const result = await runDataFixes();
+    res.json({ ok: true, result });
+  } catch (err) {
+    res.status(500).json({
+      ok: false,
+      error: String(err.message || err),
+      detail: err.detail ? String(err.detail) : null,
+      code: err.code ? String(err.code) : null,
+    });
+  }
 }));
 
 router.get('/admin/payments', requireAdmin, asyncHandler(async (req, res) => {

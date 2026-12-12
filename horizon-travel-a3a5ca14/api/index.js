@@ -16,8 +16,12 @@ function boot() {
     ready = (async () => {
       await ensureSchema();
       if (process.env.SEED !== 'off') await seedIfEmpty();
-      const fix = await runDataFixes();
-      if (fix.applied) console.log('[db] one-time data fix applied', JSON.stringify(fix));
+      try {
+        const fix = await runDataFixes();
+        if (fix.applied) console.log('[db] one-time data fix applied', JSON.stringify(fix));
+      } catch (err) {
+        console.error('[boot] data fix failed', err);
+      }
     })().catch((err) => {
       console.error('[boot] failed', err);
       ready = null;
